@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tvtools</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <div>
+          <h1>tvtools</h1>
+          <p>Standard tuning with chromatic mic tuner.</p>
+        </div>
+        <div class="header-actions">
+          <div class="segmented page-toggle" role="tablist" aria-label="Pages">
+            <button id="pageTuner" class="seg active" data-page="tuner">Tuner</button>
+            <button id="pageMetronome" class="seg" data-page="metronome">Metronome</button>
+          </div>
+          <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
+        </div>
+      </header>
+
+      <div id="tunerPage">
+        <section class="panel tuner-panel">
+          <div class="row">
+            <button id="micToggle" class="ghost mic-btn" aria-label="Turn mic on">Turn mic on</button>
+          </div>
+          <div class="tuner">
+            <div class="gauge" aria-label="Pitch gauge">
+              <div class="gauge-arc"></div>
+              <div class="gauge-needle" id="gaugeNeedle"></div>
+              <div class="gauge-center"></div>
+              <div class="gauge-note" id="noteReadout">—</div>
+            </div>
+            <div class="cents" id="centsReadout">0 cents</div>
+          </div>
+        </section>
+
+        <section class="strings" id="strings">
+          <button class="string" data-note="E2" data-freq="82.41" data-keys="1,Shift+E">
+            <span class="note">E</span>
+            <span class="keys">1 / Shift+E</span>
+          </button>
+          <button class="string" data-note="A2" data-freq="110.00" data-keys="2,A">
+            <span class="note">A</span>
+            <span class="keys">2 / A</span>
+          </button>
+          <button class="string" data-note="D3" data-freq="146.83" data-keys="4,D">
+            <span class="note">D</span>
+            <span class="keys">4 / D</span>
+          </button>
+          <button class="string" data-note="G3" data-freq="196.00" data-keys="5,G">
+            <span class="note">G</span>
+            <span class="keys">5 / G</span>
+          </button>
+          <button class="string" data-note="B3" data-freq="246.94" data-keys="6,B">
+            <span class="note">B</span>
+            <span class="keys">6 / B</span>
+          </button>
+          <button class="string" data-note="E4" data-freq="329.63" data-keys="3,E">
+            <span class="note">e</span>
+            <span class="keys">3 / E</span>
+          </button>
+        </section>
+
+        <section class="panel">
+          <div class="row">
+            <label class="label">Play mode</label>
+            <div class="play-controls">
+              <div class="segmented" role="group" aria-label="Play mode">
+                <button class="seg" data-mode="once">Once</button>
+                <button class="seg" data-mode="sustain">Sustain</button>
+                <button class="seg" data-mode="loop">Loop</button>
+              </div>
+              <button id="stop" class="ghost stop-btn" disabled aria-label="Stop">■</button>
+            </div>
+          </div>
+          <div class="row">
+            <label class="label" for="repeatTempo">Loop tempo</label>
+            <input id="repeatTempo" type="range" min="10" max="60" step="1" value="40" />
+          </div>
+          <div class="row">
+            <label class="label" for="volume">Volume</label>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.6" />
+          </div>
+        </section>
+
+        <footer>
+          <div class="status" id="status">Audio ready. Tap a note.</div>
+        </footer>
+      </div>
+
+      <div id="metronomePage" class="hidden">
+        <section class="panel metronome-panel">
+          <div class="row">
+            <label class="label">Metronome</label>
+            <button id="metronomeStart" class="ghost">Start</button>
+          </div>
+          <div class="row">
+            <label class="label" for="metronomeTempo">Tempo (BPM)</label>
+            <div class="tempo-controls">
+              <input id="metronomeTempo" type="range" min="0" max="220" step="1" value="100" />
+              <input id="metronomeTempoInput" type="number" min="0" max="220" step="1" value="100" />
+            </div>
+          </div>
+          <div class="row">
+            <label class="label">Tap tempo</label>
+            <button id="tapTempo" class="ghost">Tap (Space)</button>
+          </div>
+          <div class="row">
+            <label class="label" for="metronomeSound">Sound</label>
+          <select id="metronomeSound">
+              <option value="tone">Tone</option>
+              <option value="tick">Tick</option>
+              <option value="drum">Drumbeat</option>
+            </select>
+          </div>
+          <div class="row">
+            <label class="label" for="metronomePitch">Pitch</label>
+            <div class="pitch-controls">
+              <input id="metronomePitch" type="range" min="200" max="1200" step="1" value="880" />
+              <span class="pitch-value" id="metronomePitchValue">880 Hz</span>
+            </div>
+          </div>
+          <div class="row">
+            <label class="label" for="metronomeVolume">Metronome volume</label>
+            <input id="metronomeVolume" type="range" min="0" max="1" step="0.01" value="0.6" />
+          </div>
+        </section>
+
+        <section class="panel sequencer-panel">
+          <div class="row">
+            <button id="seqToggle" class="seq-toggle-btn" aria-expanded="false">
+              <span>Sequencer</span>
+              <span class="seq-caret">▶</span>
+            </button>
+          </div>
+          <div id="seqBody" class="seq-body hidden">
+            <div class="row">
+              <label class="label">Controls</label>
+              <div class="seq-controls">
+                <label class="seq-toggle">
+                  <input id="seqEnabled" type="checkbox" />
+                  <span>On</span>
+                </label>
+                <label class="seq-toggle">
+                  <input id="seqRecord" type="checkbox" />
+                  <span>Record</span>
+                </label>
+                <button id="seqClear" class="ghost">Clear</button>
+              </div>
+            </div>
+            <div class="seq-grid" id="seqGrid"></div>
+            <div class="row">
+              <label class="label" for="seqVolume">Sequencer volume</label>
+              <input id="seqVolume" type="range" min="0" max="1" step="0.01" value="0.6" />
+            </div>
+            <div class="seq-hint">Keys: K kick, S snare, T tom, R ride, C crash, H hat, L clap, W woo, Y woo+</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
